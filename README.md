@@ -19,8 +19,25 @@ The validated export files are included in [`models/atlas13600/`](models/atlas13
 the correctionlib map, five-/six-input ONNX classifiers, nominal and seven scale variations,
 model card and checksums. The emulation scope and failed physics closure criteria are documented
 in [`rwt/README.md`](rwt/README.md); successful export checks do not imply physics closure.
-CMS-style reweighting covers both ℓℓ and νν̄ in the paper and package. ATLAS-style reweighting
-covers ℓℓ only; no ATLAS-style νν̄ samples or corrections have been produced.
+These in-repository correctionlib and five-/six-input ONNX exports are **legacy models**.
+They cover both decay channels for the CMS-style source and only the charged-lepton
+channel for the ATLAS-style source.
+
+### BDT-17 models and data for the paper
+
+The [Zenodo data record](https://doi.org/10.5281/zenodo.24315535) provides four
+source- and decay-specific BDT-17 r5 packages in `rwt-bdt17-models.tar`:
+CMS-style and ATLAS-style, each for Z → ℓ⁻ℓ⁺ and Z → νν̄. For the ATLAS-style
+neutrino study, the corresponding per-event inputs are in
+`rwt-bdt17-inputs-atlas-zvv.tar`, and the model package is
+`ggzh-bdt17-atlas-zvv-r5.tgz`. Use the package's model card and `apply.py`,
+not the legacy five-/six-input recipe.
+
+Retain the calibration normalization when applying analysis selections. Set the
+common cross-section factor on the nominal sample before analysis selection and
+apply that same factor to every variation. Do not rescale the selected events to
+unit mean: the correction can change the selection acceptance as well as the shape.
+See [the paper's application and model-release section](https://arxiv.org/html/2611.23020v2#S9.SS8).
 
 **The cache is part of `ggxy_ggZH` since 2026-10-07** (merge request !1, commit `1a6dbc6`; the
 process README documents it). Use `ggxy_ggZH` at `0fbaccf` or later; the patch in `patch/` is
